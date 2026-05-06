@@ -36,6 +36,7 @@ while True:
         for hand_landmarks in result.multi_hand_landmarks:
             mp_drawing.draw_landmarks(frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
             finger_state = fingers_up(hand_landmarks)
+            print(finger_state)
             total_fingers = sum(finger_state)
             if total_fingers == 5:
                 cv2.putText(frame, "Open Hand - Scroll Up", (10, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (0,255,0), 2)
